@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase Auth</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .messageDiv {
+      color: red;
+      transition: opacity 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Signup Section -->
+  <div class="container" id="signup">
+    <h2>Signup</h2>
+    <div id="signUpMessage" class="messageDiv" style="display:none;"></div>
+    <input type="text" id="name" placeholder="Enter Name" />
+    <input type="email" id="email" placeholder="Enter Email" />
+    <input type="password" id="password" placeholder="Enter Password" />
+    <button id="submitSignUp">Signup</button>
+    <p>Already have an account? <a class="btn btn-outline-primary" href="#" onclick="showLogin()">Login</a></p>
+  </div>
+
+  <!-- Login Section -->
+  <div class="container" id="login" style="display: none;">
+    <h2>Login</h2>
+    <div id="signInMessage" class="messageDiv" style="display:none;"></div>
+    <input type="email" id="loginEmail" placeholder="Enter Email" />
+    <input type="password" id="loginPassword" placeholder="Enter Password" />
+    <button id="submitSignIn">Login</button>
+    <p>Don't have an account? <a  class="btn btn-outline-primary" href="#" onclick="showSignup()">Signup</a></p>
+  </div>
+
+  <!-- Firebase Logic -->
+  <script type="module" src="firebaseauth.js"></script>
+</body>
+</html>

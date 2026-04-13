@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>3D Model Viewer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+     /* Full page background and centering */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card styling */
+.card {
+    width: 90%;
+    max-width: 400px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 3D model area */
+.sketchfab-embed-wrapper iframe {
+    width: 100%;
+    height: 80vw;
+    max-height: 400px;
+    border: none;
+    display: block;
+}
+
+/* Back button section */
+.back-btn-wrapper {
+    width: 100%;
+}
+
+.btn-back {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.btn-back:hover {
+    background-color: #0056b3;
+}
+
+/* Media Query for Mobile Devices */
+@media (max-width: 576px) {
+    html, body {
+        padding: 20px;
+        align-items: flex-start; /* top spacing on mobile */
+    }
+
+    .card {
+        margin-top: 60px;
+    }
+
+    .sketchfab-embed-wrapper iframe {
+        height: 300px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="sketchfab-embed-wrapper">
+            <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+                src="https://sketchfab.com/models/9cfbe4727b7f4af0a11772687c4a1f59/embed">
+            </iframe>
+        </div>
+        <div class="back-btn-wrapper">
+            <a href="image.html" class="btn-back">Back</a>
+        </div>
+    </div>
+    
+</body>
+</html>

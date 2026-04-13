@@ -1,0 +1,29 @@
+.card {
+    position: relative;
+    border: 1.5px solid black;
+  }
+  .remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background:black;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1;
+  }
+  .remove-btn:hover {
+    background: #e52242;
+  }
+  .form-check-input{
+    font-size: 20px;
+    border: 1px solid black;    
+  }
+  

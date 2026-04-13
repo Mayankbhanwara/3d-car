@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar with Logo</title>
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="carbot.css">
+    <link rel="stylesheet" href="styles4.css">
+    <link rel="stylesheet" href="ui.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar bg-body-tertiary sticky-top">
+      <div class="container-fluid">
+
+      <div class="navbar-brand">
+          <a href="boot_profile.html" >
+            <img src="https://cdn-icons-png.flaticon.com/128/1325/1325218.png" alt="Logo" style="width: 40px; cursor: pointer;" />
+        </a>
+     </div>
+     
+
+        <!-- Keep topbar compact on small screens -->
+        <div class="d-flex ms-auto align-items-center gap-2">
+          <div class="d-none d-md-flex align-items-center gap-2">
+            <input class="form-control form-control-sm" type="search" id="searchBox" placeholder="Search Car..." style="max-width: 220px;">
+            <button class="btn btn-outline-success btn-sm" type="button" onclick="searchCar()">Search</button>
+          </div>
+          <a href="addcart.html" class="btn btn-outline-dark btn-sm position-relative" aria-label="Cart" title="Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span data-cart-count class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">
+              0
+            </span>
+          </a>
+          <!-- Hamburger moved to the right (still opens left offcanvas) -->
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="offcanvas offcanvas-start ui-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+          <div class="offcanvas-header">
+            <div class="d-flex align-items-center gap-2">
+              <img src="https://cdn-icons-png.flaticon.com/128/1325/1325218.png" alt="Logo" style="width: 34px; height: 34px;" />
+              <div>
+                <div id="mainMenuLabel" class="fw-bold">Menu</div>
+                <div class="small text-muted">3D Car Website</div>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <!-- Mobile search (prevents navbar overflow) -->
+            <div class="d-md-none mb-3">
+              <div class="input-group">
+                <input class="form-control" type="search" id="searchBoxMobile" placeholder="Search Car..." aria-label="Search Car">
+                <button class="btn btn-outline-success" type="button" onclick="(function(){ const v = document.getElementById('searchBoxMobile')?.value || ''; const main = document.getElementById('searchBox'); if(main) main.value = v; searchCar(); })()">Search</button>
+              </div>
+            </div>
+
+            <div class="menu-section-title">Account</div>
+            <div class="list-group">
+              <a class="list-group-item list-group-item-action" id="navLogin" href="index.html" data-click-label="Login">
+                <i class="fa-solid fa-right-to-bracket me-2"></i> Login
+              </a>
+              <a class="list-group-item list-group-item-action" id="navSignup" href="index.html" data-click-label="Signup">
+                <i class="fa-solid fa-user-plus me-2"></i> Signup
+              </a>
+              <a class="list-group-item list-group-item-action" id="navLogout" href="#" onclick="Auth.logout(); return false;" data-click-label="Logout">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+              </a>
+            </div>
+
+            <div class="menu-section-title">Explore</div>
+            <div class="list-group">
+              <a class="list-group-item list-group-item-action" href="boot.html" data-click-label="Home">
+                <i class="fa-solid fa-house me-2"></i> Home
+              </a>
+              <a class="list-group-item list-group-item-action" href="image.html" data-click-label="Images">
+                <i class="fa-regular fa-images me-2"></i> Images
+              </a>
+              <a class="list-group-item list-group-item-action" href="#" data-bs-toggle="modal" data-bs-target="#pricingModal" data-click-label="Pricing">
+                <i class="fa-solid fa-tag me-2"></i> Pricing
+              </a>
+              <a class="list-group-item list-group-item-action" href="#" data-bs-toggle="modal" data-bs-target="#descriptionModal" data-click-label="Description">
+                <i class="fa-regular fa-circle-question me-2"></i> Description
+              </a>
+              <a class="list-group-item list-group-item-action" href="#" onclick="toggleCarBot(); return false;" data-click-label="Carbot">
+                <i class="fa-solid fa-robot me-2"></i> Carbot
+              </a>
+            </div>
+          </div>
+        </div>
+    </div>
+      </nav>
+
+
+<!-- Chatbot Popup -->
+<div id="chatbot-window">
+  <div id="chatbot-header">
+    CarBot
+    <button id="chatbot-close" aria-label="Close">&times;</button>
+  </div>  
+  <div id="chatbot-body"></div>
+  <div id="chatbot-input-area">
+    <input type="text" id="chatbot-input" placeholder="Ask about cars...">
+    <button id="chatbot-send">Send</button>
+  </div>
+</div>
+            <!-- Pricing Modal -->
+<div class="modal fade" id="pricingModal" tabindex="-1" aria-labelledby="pricingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pricingModalLabel">Select price Range</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="priceRangeForm">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="priceRange" id="range1" value="0-200000">
+            <label class="form-check-label" for="range1">₹0 - ₹200000</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="priceRange" id="range2" value="200000-300000">
+            <label class="form-check-label" for="range2">₹200000 - ₹300000</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="priceRange" id="range3" value="300000-400000">
+            <label class="form-check-label" for="range3">₹300000 - ₹400000</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="priceRange" id="range4" value="400000-1000000">
+            <label class="form-check-label" for="range4">₹400000 and above</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="applyPriceFilter()" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Description Modal -->
+<div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg"> <!-- use modal-sm or modal-md for smaller size -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="descriptionModalLabel">🚗 About Our Car Company</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Welcome to our car company – where innovation meets precision. We are proud to offer a complete digital showcase of our finest car models, designed to provide every customer with an immersive and satisfying experience.
+        </p>
+        <p>
+          Our website gives you detailed insights into each of our vehicles – from design, performance, and price to features, comparisons, and availability. Whether you're exploring high-performance sports cars, luxury sedans, or eco-friendly hybrids, we provide all the specifications you need to make the right choice.
+        </p>
+        <h6>🧩 Explore in 3D – Experience Before You Drive</h6>
+        <ul>
+          <li>Rotate, zoom, and explore each car from every angle</li>
+          <li>View interiors with dynamic camera transitions</li>
+          <li>Experience realistic materials, textures, and lighting</li>
+          <li>Understand every part of the car in a visually engaging way</li>
+        </ul>
+        <p>
+          With our 3D model showcase, you don’t just read about a car – <b>you experience it virtually</b> before visiting the showroom.
+        </p>
+
+        <h4 style="text-align: center;" >Leave a Review</h4>
+     <form id="reviewForm">
+    <div class="mb-3 mt-3">
+      <label for="rating" class="form-label">Rating</label>
+      <input type="range" min="1" max="5" id="rating" name="rating" class="form-range" />
+    </div>
+    <div class="mb-3 mt-3">
+      <label for="comment" class="form-label">Comments</label>
+      <textarea name="comment" id="comment" cols="30" rows="5" class="form-control"></textarea>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-outline-primary" style="text-align: center;" >Submit</button>
+  </form>
+
+      </div>
+    </div>
+  </div>
+</div> 
+            
+    <div class="row">
+      <!-- First Item -->
+      <div class="col-md-6 mb-3 car-card" data-car-name="bmw m3" data-car-price="300000">
+
+    <div class="card">
+        <div class="sketchfab-embed-wrapper">
+            <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+                src="https://sketchfab.com/models/ffbd3deb64e343449ffdacd695105113/embed">
+            </iframe>
+        </div>
+        <div class="card-body">
+            <p class="card-text">BMW M3</p>
+            <p class="card-text">Price: ₹300000</p>
+            <div class="overflow-auto" style="width: 100%; max-height: 60px; font-size: small;">
+                <div id="textContent1" class="collapse">  
+                    Powerful Engines – Inline-6, V8, V12, and hybrid options.
+                    M Performance Lineup – High-speed models like BMW M3, M5, M8.
+                    Engines – Inline-6, V8, V12, and hybrid options.
+                    M Performance Lineup – High-speed models like BMW M3, M5, M8.
+                    xDrive Technology – BMW’s intelligent all-wheel drive system.
+                    Adaptive Suspension – Smooth ride with sport-tuned handling.
+          
+                </div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent1" aria-controls="textContent1">
+                Show More
+            </button>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Second Item -->
+<div class="col-md-6 mb-3 car-card" data-car-name="nissan gt" data-car-price="400000">
+  <div class="card">
+    <div class="sketchfab-embed-wrapper">
+      <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+        src="https://sketchfab.com/models/9cfbe4727b7f4af0a11772687c4a1f59/embed">
+      </iframe>
+    </div>
+    <div class="card-body">
+      <p class="card-text">NISSAN GT</p>
+      <p class="card-text">Price: ₹450000</p>
+      <div class="overflow-auto" style="width: 100%; max-height: 80px; font-size: small;">
+        <div id="textContent2" class="collapse">  
+          Powerful Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling. Powerful 
+          Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling.
+        </div>
+      </div>
+      <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent2" aria-controls="textContent2">
+        Show More
+      </button>
+    </div>
+  </div>
+</div>
+  
+      <!-- Third Item -->
+   <!-- First Item -->
+<div class="col-md-6 mb-3 car-card" data-car-name="bmw m5" data-car-price="200000">
+  <div class="card">
+    <div class="sketchfab-embed-wrapper">
+      <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+        src="https://sketchfab.com/models/ffbd3deb64e343449ffdacd695105113/embed">
+      </iframe>
+    </div>
+    <div class="card-body">
+      <p class="card-text">BMW M5</p>
+      <p class="card-text">Price: ₹50000</p>
+      <div class="overflow-auto" style="width: 100%; max-height: 80px; font-size: small;">
+        <div id="textContent3" class="collapse">  
+          Powerful Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling. Powerful 
+          Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling.
+        </div>
+      </div>
+      <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent3" aria-controls="textContent3">
+        Show More
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Second Item -->
+<div class="col-md-6 mb-3 car-card" data-car-name="nissan gt6" data-car-price="450000">
+  <div class="card">
+    <div class="sketchfab-embed-wrapper">
+      <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+        src="https://sketchfab.com/models/9cfbe4727b7f4af0a11772687c4a1f59/embed">
+      </iframe>
+    </div>
+    <div class="card-body">
+      <p class="card-text">NISSAN GT6</p>
+      <p class="card-text">Price: ₹1500000</p>
+      <div class="overflow-auto" style="width: 100%; max-height: 80px; font-size: small;">
+        <div id="textContent4" class="collapse">  
+          Powerful Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling. Powerful 
+          Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling.
+        </div>
+      </div>
+      <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent4" aria-controls="textContent4">
+        Show More
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- First Item -->
+<div class="col-md-6 mb-3 car-card" data-car-name="bmw i7" data-car-price="250000">
+  <div class="card">
+    <div class="sketchfab-embed-wrapper">
+      <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+        src="https://sketchfab.com/models/ffbd3deb64e343449ffdacd695105113/embed">
+      </iframe>
+    </div>
+    <div class="card-body">
+      <p class="card-text">BMW I7</p>
+      <p class="card-text">Price: ₹350000</p>
+      <div class="overflow-auto" style="width: 100%; max-height: 80px; font-size: small;">
+        <div id="textContent5" class="collapse">  
+          Powerful Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling. Powerful 
+          Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling.
+        </div>
+      </div>
+      <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent5" aria-controls="textContent5">
+        Show More
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Second Item -->
+<div class="col-md-6 mb-3 car-card" data-car-name="nissan gtr" data-car-price="350000">
+  <div class="card">
+    <div class="sketchfab-embed-wrapper">
+      <iframe title="BMW M3 E46 GTR" frameborder="0" allowfullscreen 
+        src="https://sketchfab.com/models/9cfbe4727b7f4af0a11772687c4a1f59/embed">
+      </iframe>
+    </div>
+    <div class="card-body">
+      <p class="card-text">NISSAN GTR</p>
+      <p class="card-text">Price: ₹450000</p>
+      <div class="overflow-auto" style="width: 100%; max-height: 80px; font-size: small;">
+        <div id="textContent6" class="collapse">  
+           Powerful Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling. Powerful 
+          Engines – Inline-6, V8, V12, and hybrid options.
+          M Performance Lineup – High-speed models like BMW M3, M5, M8.
+          xDrive Technology – BMW’s intelligent all-wheel drive system.
+          Adaptive Suspension – Smooth ride with sport-tuned handling.
+        </div>
+      </div>
+      <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#textContent6" aria-controls="textContent6">
+        Show More
+      </button>
+    </div>
+  </div>
+</div>
+    </div> 
+    <hr/>
+    <footer class="footer">
+      <div class="left">
+      <div>BMW & NISSAN private limited</div>
+      <p>2025 Your Website All Rights Reserved.</p>
+      <div class="social-icons">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://youtu.be/yJointyw8z0?si=okfrjbNFlRL7QZcP" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <br>
+      <p class="fw-bold text-success display-6">Stay Connected</p><br>
+    Join over <strong>10,500</strong> people who receive bi-<br>weekly web-marketing tips.</p>
+    </div>
+    <div class="right">
+
+      <!-- Popup -->
+      <h4 class="btn btn-outline-primary" style="background-color:thistle;">All Comments</h4>
+  <div id="commentSection"></div>
+
+  <!-- Pop-up Modal -->
+  <div id="commentModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Review</h3>
+      <p id="modalComment"></p>
+    </div>
+  </div>
+
+    <script src="script4.js"></script>
+    </div>
+  </footer>
+</div> 
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="3dmodel.js"></script>
+  <script src="auth.js"></script>
+  <script src="ui.js"></script>
+  <script src="carbot.js"></script>
+</body>
+</html>
+  

@@ -1,0 +1,147 @@
+
+ iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+}
+.sketchfab-embed-wrapper{
+    border: 1.5px solid black;
+}
+.sketchfab-embed-wrapper {
+    width: 100%;
+    height: clamp(220px, 42vw, 360px);
+}
+
+.card-body {
+    text-align: center;
+}
+
+/* Navbar: cleaner, more "system" look */
+.navbar {
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.08);
+    backdrop-filter: blur(10px);
+}
+.navbar-brand img {
+    border-radius: 10px;
+}
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 .25rem rgba(111,66,193,.20);
+}
+
+.navbar-nav .nav-link {
+    font-weight: bold; 
+    padding: 10px 10px; 
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 20px;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgb(148, 175, 175); 
+    color: white; 
+    border-radius: 10px; 
+}
+
+.form-control {
+    border-radius: 15px !important;
+}
+
+.btn-outline-success {
+    border-radius: 15px !important;
+}
+
+.nav-link:focus, .nav-link:active {
+    border: 2px solid blueviolet; /* Change border color when clicked */
+    border-radius: 20px;
+    outline: none; /* Remove default outline */
+}
+/* Prevent generic "collapse" style from affecting Bootstrap components */
+.collapse{
+    color: inherit;
+}
+.footer {
+    border: 2px solid black;
+    padding: 20px;
+    text-align: center;
+    background-color: #f8f9fa; 
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    border-radius: 15px;
+}
+.social-icons {
+    margin-top: 10px;
+}
+.social-icons a {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 20px;
+    color: #333; 
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #007bff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+#commentPopup {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.popup-content {
+    background: #fff;
+    width: min(720px, calc(100vw - 24px));
+    margin: 72px auto;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Footer layout: stack on mobile, split on desktop */
+.footer{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.footer .left, .footer .right{
+  min-width: 0;
+}
+@media (min-width: 768px){
+  .footer{
+    grid-template-columns: 1.2fr .8fr;
+    align-items: start;
+  }
+}
+
+.close-popup {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.comment-box {
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}

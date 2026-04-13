@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Gallery</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <style>
+        .card-img-top {
+            width: 100%;
+            height: 200px; /* Fixed height for images */
+            object-fit: cover; /* Ensures the images cover the area without distortion */
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Shared navbar + hamburger menu -->
+    <div class="container mt-3">
+      <nav class="navbar bg-body-tertiary sticky-top px-2 rounded-4 shadow-sm">
+        <div class="container-fluid">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="boot.html" aria-label="Home">
+            <img src="https://cdn-icons-png.flaticon.com/128/1325/1325218.png" alt="Logo" style="width: 34px; height: 34px; border-radius: 10px;" />
+            <span class="fw-bold">Car Gallery</span>
+          </a>
+
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <a href="addcart.html" class="btn btn-outline-dark btn-sm position-relative" aria-label="Cart" title="Cart">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span data-cart-count class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">
+                0
+              </span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <div class="offcanvas offcanvas-start ui-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+            <div class="offcanvas-header">
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://cdn-icons-png.flaticon.com/128/1325/1325218.png" alt="Logo" style="width: 34px; height: 34px;" />
+                <div>
+                  <div id="mainMenuLabel" class="fw-bold">Menu</div>
+                  <div class="small text-muted">3D Car Website</div>
+                </div>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <div class="menu-section-title">Account</div>
+              <div class="list-group">
+                <a class="list-group-item list-group-item-action" id="navLogin" href="index.html" data-click-label="Login">
+                  <i class="fa-solid fa-right-to-bracket me-2"></i> Login
+                </a>
+                <a class="list-group-item list-group-item-action" id="navSignup" href="index.html" data-click-label="Signup">
+                  <i class="fa-solid fa-user-plus me-2"></i> Signup
+                </a>
+                <a class="list-group-item list-group-item-action" id="navLogout" href="#" onclick="Auth.logout(); return false;" data-click-label="Logout">
+                  <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                </a>
+              </div>
+
+              <div class="menu-section-title">Explore</div>
+              <div class="list-group">
+                <a class="list-group-item list-group-item-action" href="boot.html" data-click-label="Home">
+                  <i class="fa-solid fa-house me-2"></i> Home
+                </a>
+                <a class="list-group-item list-group-item-action" href="image.html" data-click-label="Images">
+                  <i class="fa-regular fa-images me-2"></i> Images
+                </a>
+                <a class="list-group-item list-group-item-action" href="boot_profile.html" data-click-label="Dashboard">
+                  <i class="fa-solid fa-user me-2"></i> Dashboard
+                </a>
+                <a class="list-group-item list-group-item-action" href="addcart.html" data-click-label="Cart">
+                  <i class="fa-solid fa-cart-shopping me-2"></i> Cart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row">   
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/150603/i20-exterior-right-front-three-quarter-7.jpeg?isig=0&q=80" class="card-img-top" alt="Car Image 1">
+                    <div class="card-body">
+                        <h5 class="card-title">i20</h5> 
+                        <button class="btn btn-outline-dark" style="border-radius: 8px; font-size: 12px;" onclick="addToCart('i20', 'i20-AST2025', 'Fiery Red', '180 km/h', '1197 cc', 'https://imgd.aeplcdn.com/370x208/n/cw/ec/150603/i20-exterior-right-front-three-quarter-7.jpeg?isig=0&q=80')">
+                            Add To Cart
+                          </button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> i20-AST2025</p>
+                            <p><strong>Colour:</strong> Fiery Red</p>
+                            <p><strong>Top Speed:</strong> 180 km/h</p>
+                            <p><strong>Engine:</strong> 1197 cc</p>
+                            <a  class="btn btn-outline-primary mt-2" href="img_3dmodel.html">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 - Swift -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQWdxHNGJjSynghvhzRd-M-DaC052AiBhRA&s" class="card-img-top" alt="Car Image 2">
+                  <div class="card-body">
+                    <h5 class="card-title">Swift</h5>
+                    <button class="btn btn-outline-dark" style="border-radius: 8px; font-size: 12px;" 
+                      onclick="addToCart('Swift', 'SWFT-GLX2024', 'Pearl Arctic White', '165 km/h', '1198 cc', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQWdxHNGJjSynghvhzRd-M-DaC052AiBhRA&s')">
+                      Add To Cart
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                    <div class="car-details mt-3" style="display: none;">
+                      <p><strong>Model No:</strong> SWFT-GLX2024</p>
+                      <p><strong>Colour:</strong> Pearl Arctic White</p>
+                      <p><strong>Top Speed:</strong> 165 km/h</p>
+                      <p><strong>Engine:</strong> 1198 cc</p>
+                      <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            
+            <!-- Card 3 - Baleno -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                  <img src="https://etimg.etb2bimg.com/photo/114238283.cms" class="card-img-top" alt="Car Image 3">
+                  <div class="card-body">
+                    <h5 class="card-title">Baleno</h5>
+                    <button class="btn btn-outline-dark" style="border-radius: 8px; font-size: 12px;"
+                      onclick="addToCart('Baleno', 'BLN-ZXA2023', 'Nexa Blue', '180 km/h', '1197 cc', 'https://etimg.etb2bimg.com/photo/114238283.cms')">
+                      Add To Cart
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                    <div class="car-details mt-3" style="display: none;">
+                      <p><strong>Model No:</strong> BLN-ZXA2023</p>
+                      <p><strong>Colour:</strong> Nexa Blue</p>
+                      <p><strong>Top Speed:</strong> 180 km/h</p>
+                      <p><strong>Engine:</strong> 1197 cc</p>
+                      <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            
+            <!-- Card 4 - Creta -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                  <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Hyundai/Creta/7695/1651645683867/front-left-side-47.jpg?impolicy=resize&imwidth=420" class="card-img-top" alt="Car Image 4">
+                  <div class="card-body">
+                    <h5 class="card-title">Creta</h5>
+                    <button class="btn btn-outline-dark" style="border-radius: 8px; font-size: 12px;"
+                      onclick="addToCart('Creta', 'CRT-TX2025', 'Titan Grey', '190 km/h', '1493 cc', 'https://stimg.cardekho.com/images/carexteriorimages/930x620/Hyundai/Creta/7695/1651645683867/front-left-side-47.jpg?impolicy=resize&imwidth=420')">
+                      Add To Cart
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                    <div class="car-details mt-3" style="display: none;">
+                      <p><strong>Model No:</strong> CRT-TX2025</p>
+                      <p><strong>Colour:</strong> Titan Grey</p>
+                      <p><strong>Top Speed:</strong> 190 km/h</p>
+                      <p><strong>Engine:</strong> 1493 cc</p>
+                      <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="row">
+          <!-- Card 1 - Polo -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBP4Gcvv2U-I1kGPPRF4h979Y7GMc9HTUolQ&s" class="card-img-top" alt="Car Image 1">
+        <div class="card-body">
+            <h5 class="card-title">Polo</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> POLO-HL2022</p>
+                <p><strong>Colour:</strong> Flash Red</p>
+                <p><strong>Top Speed:</strong> 190 km/h</p>
+                <p><strong>Engine:</strong> 999 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 2 - Alto 800 -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://imgd.aeplcdn.com/310x174/cw/ec/39013/Maruti-Suzuki-Alto-Right-Front-Three-Quarter-154833.jpg?wm=0&q=80" class="card-img-top" alt="Car Image 2">
+        <div class="card-body">
+            <h5 class="card-title">Alto 800</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> ALTO800-VXI2023</p>
+                <p><strong>Colour:</strong> Silky Silver</p>
+                <p><strong>Top Speed:</strong> 140 km/h</p>
+                <p><strong>Engine:</strong> 796 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 3 - Wagon R -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://az-ci-afde-prd-arena-01-e7fmh3dxacbgeyh5.z01.azurefd.net/-/media/images/maruti/marutisuzuki/car/car-profile-shots/wagonr-launch-2022/new-car-color/wagonr_688x360_-gallant_red.webp" class="card-img-top" alt="Car Image 3">
+        <div class="card-body">
+            <h5 class="card-title">Wagon R</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> WGR-ZXI2024</p>
+                <p><strong>Colour:</strong> Gallant Red</p>
+                <p><strong>Top Speed:</strong> 155 km/h</p>
+                <p><strong>Engine:</strong> 998 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4 - Altroz -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/32597/tata-altroz-right-front-three-quarter20.jpeg?q=80" class="card-img-top" alt="Car Image 4">
+        <div class="card-body">
+            <h5 class="card-title">Altroz</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> ALT-XT2024</p>
+                <p><strong>Colour:</strong> High Street Gold</p>
+                <p><strong>Top Speed:</strong> 165 km/h</p>
+                <p><strong>Engine:</strong> 1199 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+          <!-- Card 1 - Mini Cooper -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://imgd.aeplcdn.com/642x336/n/cw/ec/180421/cooper-s-exterior-right-front-three-quarter-11.jpeg?isig=0&q=80" class="card-img-top" alt="Car Image 1">
+        <div class="card-body">
+            <h5 class="card-title">Mini Cooper</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> MINI-S2025</p>
+                <p><strong>Colour:</strong> Chili Red</p>
+                <p><strong>Top Speed:</strong> 210 km/h</p>
+                <p><strong>Engine:</strong> 1998 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 2 - Verna -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://img.etimg.com/thumb/msid-75862487,width-480,height-360,imgsize-128693,resizemode-75/new-verna.jpg" class="card-img-top" alt="Car Image 2">
+        <div class="card-body">
+            <h5 class="card-title">Verna</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> VRN-TX2024</p>
+                <p><strong>Colour:</strong> Titan Grey</p>
+                <p><strong>Top Speed:</strong> 195 km/h</p>
+                <p><strong>Engine:</strong> 1497 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 3 - Civic -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://imgd.aeplcdn.com/1920x1080/n/cw/ec/27074/civic-exterior-right-front-three-quarter-148155.jpeg?q=80" class="card-img-top" alt="Car Image 3">
+        <div class="card-body">
+            <h5 class="card-title">Civic</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> CIV-ZX2024</p>
+                <p><strong>Colour:</strong> Radiant Red Metallic</p>
+                <p><strong>Top Speed:</strong> 220 km/h</p>
+                <p><strong>Engine:</strong> 1799 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4 - Fortuner -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://i.ytimg.com/vi/6vrDCZKzD90/maxresdefault.jpg" class="card-img-top" alt="Car Image 4">
+        <div class="card-body">
+            <h5 class="card-title">Fortuner</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> FRT-LX2025</p>
+                <p><strong>Colour:</strong> Phantom Brown</p>
+                <p><strong>Top Speed:</strong> 176 km/h</p>
+                <p><strong>Engine:</strong> 2755 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+           <!-- Card 1 - Endeavour -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://www.financialexpress.com/wp-content/uploads/2024/09/Ford-Endeavour-Everest.jpg" class="card-img-top" alt="Car Image 1">
+        <div class="card-body">
+            <h5 class="card-title">Endeavour</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> END-XLT2025</p>
+                <p><strong>Colour:</strong> Diffused Silver</p>
+                <p><strong>Top Speed:</strong> 160 km/h</p>
+                <p><strong>Engine:</strong> 1996 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 2 - Aura -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2XTGM7VjYb5P8orRQbuhVD69aFYf9dA-A6w&s" class="card-img-top" alt="Car Image 2">
+        <div class="card-body">
+            <h5 class="card-title">Aura</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> AUR-SX2024</p>
+                <p><strong>Colour:</strong> Titan Grey</p>
+                <p><strong>Top Speed:</strong> 155 km/h</p>
+                <p><strong>Engine:</strong> 1197 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 3 - G Wagon -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsCGCiULifOiBmE0niglN9R2l9ETsM7yEdzQ&s" class="card-img-top" alt="Car Image 3">
+        <div class="card-body">
+            <h5 class="card-title">G Wagon</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> G63-AMG2025</p>
+                <p><strong>Colour:</strong> Obsidian Black</p>
+                <p><strong>Top Speed:</strong> 220 km/h</p>
+                <p><strong>Engine:</strong> 3982 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4 - Mustang -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://imgd.aeplcdn.com/664x374/cw/ec/23766/Ford-Mustang-Exterior-126883.jpg?wm=0&q=80" class="card-img-top" alt="Car Image 4">
+        <div class="card-body">
+            <h5 class="card-title">Mustang</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> MGT-GT2025</p>
+                <p><strong>Colour:</strong> Race Red</p>
+                <p><strong>Top Speed:</strong> 250 km/h</p>
+                <p><strong>Engine:</strong> 4951 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Card 1 - Maserati -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdgaCHhwrQPAEuwkM8CN58xXL8DBsAd3ljxw&s" class="card-img-top" alt="Car Image 1">
+        <div class="card-body">
+            <h5 class="card-title">Maserati</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> Ghibli S Q4</p>
+                <p><strong>Colour:</strong> Blu Emozione</p>
+                <p><strong>Top Speed:</strong> 285 km/h</p>
+                <p><strong>Engine:</strong> 2979 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 2 - Lamborghini -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnY4zUsq0CW57HfTYkbxC8wVfaft8bEngwEg&s" class="card-img-top" alt="Car Image 2">
+        <div class="card-body">
+            <h5 class="card-title">Lamborghini</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> Aventador SVJ</p>
+                <p><strong>Colour:</strong> Verde Mantis</p>
+                <p><strong>Top Speed:</strong> 350 km/h</p>
+                <p><strong>Engine:</strong> 6498 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 3 - Ferrari -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/newscms/2015_06/876221/trequarti_basso.jpg" class="card-img-top" alt="Car Image 3">
+        <div class="card-body">
+            <h5 class="card-title">Ferrari</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> 488 GTB</p>
+                <p><strong>Colour:</strong> Rosso Corsa</p>
+                <p><strong>Top Speed:</strong> 330 km/h</p>
+                <p><strong>Engine:</strong> 3902 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4 - Volvo -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://stimg.cardekho.com/images/carexteriorimages/630x420/Volvo/XC90/11977/1741167021745/front-left-side-47.jpg?impolicy=resize&imwidth=480" class="card-img-top" alt="Car Image 4">
+        <div class="card-body">
+            <h5 class="card-title">Volvo XC90</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> XC90-B6 Ultimate</p>
+                <p><strong>Colour:</strong> Onyx Black</p>
+                <p><strong>Top Speed:</strong> 180 km/h</p>
+                <p><strong>Engine:</strong> 1969 cc</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb43ag1ubbT5rEEDBjrDsUFqffBb8jTdFWRQ&s" class="card-img-top" alt="Car Image 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Audi A6</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> A6 45 TFSI Premium Plus</p>
+                            <p><strong>Colour:</strong> Mythos Black</p>
+                            <p><strong>Top Speed:</strong> 250 km/h</p>
+                            <p><strong>Engine:</strong> 1984 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 - Mercedes -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://img.autocarindia.com/ExtraImages/20241115054546_Mercedes_GLC.jpg?w=700&c=1" class="card-img-top" alt="Car Image 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Mercedes GLC</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> GLC 300 4MATIC</p>
+                            <p><strong>Colour:</strong> Obsidian Black</p>
+                            <p><strong>Top Speed:</strong> 240 km/h</p>
+                            <p><strong>Engine:</strong> 1999 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 - BMW -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://www.bmw.in/content/dam/bmw/common/all-models/3-series/sedan/2022/navigation/bmw-3-series-sedan-lci-modelfinder.png" class="card-img-top" alt="Car Image 3">
+                    <div class="card-body">
+                        <h5 class="card-title">BMW 3 Series</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> 330Li M Sport</p>
+                            <p><strong>Colour:</strong> Portimao Blue</p>
+                            <p><strong>Top Speed:</strong> 250 km/h</p>
+                            <p><strong>Engine:</strong> 1998 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 - BMW X7 -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/BMW/X7/10571/1689673096346/front-left-side-47.jpg" class="card-img-top" alt="Car Image 4">
+                    <div class="card-body">
+                        <h5 class="card-title">BMW X7</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> X7 xDrive40i M Sport</p>
+                            <p><strong>Colour:</strong> Mineral White</p>
+                            <p><strong>Top Speed:</strong> 245 km/h</p>
+                            <p><strong>Engine:</strong> 2998 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Jaguar/XF/8670/Jaguar-XF-2.0-Petrol-R-Dynamic-S/1635170619851/front-left-side-47.jpg" class="card-img-top" alt="Car Image 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Jaguar XF 2.0</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> XF R-Dynamic S</p>
+                            <p><strong>Colour:</strong> Firenze Red</p>
+                            <p><strong>Top Speed:</strong> 235 km/h</p>
+                            <p><strong>Engine:</strong> 1997 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 - Bugatti -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoGgzPUAHw1eZTB59EVwvOnzVVbNmV6orNGw&s" class="card-img-top" alt="Car Image 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Bugatti Chiron</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> Chiron Super Sport 300+</p>
+                            <p><strong>Colour:</strong> Jet Black / Orange</p>
+                            <p><strong>Top Speed:</strong> 490 km/h</p>
+                            <p><strong>Engine:</strong> 7993 cc Quad-Turbo W16</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 - Innova Crysta -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/51435/innova-crysta-exterior-right-front-three-quarter-3.jpeg?q=80" class="card-img-top" alt="Car Image 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Innova Crysta</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> 2.4 ZX 7 STR AT</p>
+                            <p><strong>Colour:</strong> Silver Metallic</p>
+                            <p><strong>Top Speed:</strong> 179 km/h</p>
+                            <p><strong>Engine:</strong> 2393 cc Diesel</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 - XL6 -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card">
+                    <img src="https://images.timesdrive.in/photo/msid-151017067,thumbsize-456369,width-560,height-250,false/151017067.jpg" class="card-img-top" alt="Car Image 4">
+                    <div class="card-body">
+                        <h5 class="card-title">XL6</h5>
+                       <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+                        <div class="car-details mt-3" style="display: none;">
+                            <p><strong>Model No:</strong> Alpha Plus AT Petrol</p>
+                            <p><strong>Colour:</strong> Brave Khaki</p>
+                            <p><strong>Top Speed:</strong> 170 km/h</p>
+                            <p><strong>Engine:</strong> 1462 cc</p>
+                            <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row">
+           <!-- Card 1 - XL6 -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://images.timesdrive.in/photo/msid-151017067,thumbsize-456369,width-560,height-250,false/151017067.jpg" class="card-img-top" alt="Car Image 1">
+        <div class="card-body">
+            <h5 class="card-title">XL6</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> Alpha Plus AT</p>
+                <p><strong>Colour:</strong> Brave Khaki</p>
+                <p><strong>Top Speed:</strong> 170 km/h</p>
+                <p><strong>Engine:</strong> 1462 cc Petrol</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 2 - XUV 700 -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJlE7OFrv00EkV4IfVWZgXz4Is0uHMQAUxJg&s" class="card-img-top" alt="Car Image 2">
+        <div class="card-body">
+            <h5 class="card-title">XUV 700</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> AX7 Diesel AT</p>
+                <p><strong>Colour:</strong> Everest White</p>
+                <p><strong>Top Speed:</strong> 200 km/h</p>
+                <p><strong>Engine:</strong> 2198 cc Diesel</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 3 - Harrier -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoH0XY3TimMUf15qVtAd4tTpTA6gRVpUuemQ&s" class="card-img-top" alt="Car Image 3">
+        <div class="card-body">
+            <h5 class="card-title">Harrier</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> Dark Edition XZ+</p>
+                <p><strong>Colour:</strong> Oberon Black</p>
+                <p><strong>Top Speed:</strong> 180 km/h</p>
+                <p><strong>Engine:</strong> 1956 cc Diesel</p>
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4 - Mercedes S-Class -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mercedes-Benz_W223_IMG_6663.jpg/1200px-Mercedes-Benz_W223_IMG_6663.jpg" class="card-img-top" alt="Car Image 4">
+        <div class="card-body">
+            <h5 class="card-title">Mercedes S-Class</h5>
+           <button class="btn btn-outline-dark" style=" border-radius: 8px; font-size: 12px;"> Add To Cart</button>
+    <button class="btn btn-outline-primary" onclick="toggleDetails(this)">View Details</button>
+            <div class="car-details mt-3" style="display: none;">
+                <p><strong>Model No:</strong> S 580 4MATIC</p>
+                <p><strong>Colour:</strong> Obsidian Black</p>
+                <p><strong>Top Speed:</strong> 250 km/h</p>
+                <p><strong>Engine:</strong> 3982 cc V8</p>  
+                <a href="img_3dmodel.html" class="btn btn-outline-primary mt-2">View 3D Model</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    
+    <!-- Bootstrap JS and dependencies -->
+     
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="ui.js"></script>
+<script src="image.js"></script>
+</body>
+</html>

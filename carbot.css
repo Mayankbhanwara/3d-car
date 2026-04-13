@@ -1,0 +1,121 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* CarBot button styling */
+#chatbot-button {
+  background-color: transparent;
+  color: rgb(87, 17, 17);
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Position container for relative positioning */
+.nav-item {
+  position: relative;
+}
+
+/* Chatbot window */
+#chatbot-window {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100vw - 32px));
+  background-color: white;
+  border: 2px solid brown;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+/* Header */
+#chatbot-header {
+  background-color: brown;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Body */
+#chatbot-body {
+  padding: 10px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+/* Input area */
+#chatbot-input-area {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+#chatbot-input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+#chatbot-send {
+  background-color: brown;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* Messages */
+.user-msg, .bot-msg {
+  margin-bottom: 10px;
+}
+
+.user-msg {
+  text-align: right;
+  color: #007bff;
+}
+
+.bot-msg {
+  text-align: left;
+  color: #333;
+}
+#chatbot-close {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: white;
+}
+
+
+/* 📱 Mobile responsiveness */
+@media (max-width: 420px) {
+  #chatbot-window {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  #chatbot-body {
+    max-height: 60vh;
+  }
+
+  #chatbot-input {
+    font-size: 12px;
+  }
+
+  #chatbot-send {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+

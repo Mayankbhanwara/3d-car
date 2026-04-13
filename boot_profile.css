@@ -1,0 +1,112 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: radial-gradient(circle at 10% 10%, rgba(111,66,193,.12), transparent 40%),
+              radial-gradient(circle at 90% 20%, rgba(13,110,253,.10), transparent 42%),
+              #fff7ed;
+  color: #111827;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 15px;
+  background: linear-gradient(135deg, #0d6efd, #6f42c1);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0,0,0,.12);
+}
+
+button:hover { filter: brightness(1.03); }
+button:active { transform: translateY(1px); }
+
+.menu-list{
+  max-width: 520px;
+  margin: 18px auto 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 30px rgba(0,0,0,.10);
+  border: 1px solid rgba(17,24,39,.08);
+  text-align: left;
+}
+.menu-list ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menu-list li{
+  margin: 10px 0;
+}
+.menu-list a{
+  text-decoration: none;
+}
+
+  /* Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .close {
+    float: right;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+  }
+
+  .close:hover {
+    color: #000;
+  }
+ #typing-text {
+  font-size: 34px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  padding-right: 6px;
+ }
+
+ #typing-text::after{
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  transform: translateY(2px);
+  margin-left: 6px;
+  background: rgba(17,24,39,.70);
+  border-radius: 3px;
+  animation: blink-caret 0.85s step-end infinite;
+ }
+  
+  /* Blinking cursor animation */
+ @keyframes blink-caret {
+  from, to { opacity: 0 }
+  50% { opacity: 1; }
+ }
+  

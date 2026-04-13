@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Registered Cars</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registered Cars</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Car Name</th>
+          <th>Car Model</th>
+          <th>Reg Date</th>
+          <th>Address</th>
+        </tr>
+      </thead>
+      <tbody id="carTableBody">
+        <!-- Data will be inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    async function loadCars() {
+      try {
+        const res = await fetch('http://localhost:3000/api/registration'); // updated URL
+        const cars = await res.json();
+
+        const tbody = document.getElementById('carTableBody');
+        tbody.innerHTML = '';
+
+        if (cars.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8">No registrations found.</td></tr>';
+          return;
+        }
+
+        cars.forEach(car => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${car.first_name}</td>
+            <td>${car.last_name}</td>
+            <td>${car.email}</td>
+            <td>${car.phone}</td>
+            <td>${car.car_name}</td>
+            <td>${car.car_model}</td>
+            <td>${car.reg_date}</td>
+            <td>${car.address}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (err) {
+        console.error('Failed to fetch cars:', err);
+        document.getElementById('carTableBody').innerHTML =
+          '<tr><td colspan="8" style="color: red;">Error fetching data from server</td></tr>';
+      }
+    }
+
+    loadCars();
+  </script>
+</body>
+</html>

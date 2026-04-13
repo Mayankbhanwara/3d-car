@@ -1,0 +1,89 @@
+/* Global UI polish + click feedback */
+:root{
+  --ui-accent: #6f42c1;
+  --ui-accent-2: #0d6efd;
+  --ui-bg: #ffffff;
+  --ui-text: #111827;
+  --ui-muted: #6b7280;
+  --ui-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+/* Make interactive elements feel responsive */
+a, button, [role="button"], .btn {
+  transition: transform .08s ease, box-shadow .15s ease, filter .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+a:active, button:active, .btn:active {
+  transform: translateY(1px) scale(.99);
+}
+.ui-press {
+  transform: translateY(1px) scale(.99);
+  filter: brightness(.98);
+}
+
+/* Keyboard focus */
+:focus-visible{
+  outline: 3px solid rgba(111,66,193,.35);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Snackbar */
+#uiSnackbar{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(17,24,39,.92);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: var(--ui-shadow);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  font-size: 13px;
+  max-width: min(560px, calc(100vw - 24px));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#uiSnackbar.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Offcanvas menu look */
+.offcanvas.ui-offcanvas{
+  width: min(400px, 92vw) !important; /* more room for menu items */
+  border: 0;
+  box-shadow: var(--ui-shadow);
+  height: 100vh; /* use full height */
+}
+.ui-offcanvas .offcanvas-header{
+  background: linear-gradient(135deg, rgba(111,66,193,.10), rgba(13,110,253,.08));
+}
+
+/* Make long menus scrollable (so all items are reachable) */
+.ui-offcanvas .offcanvas-body{
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px; /* room for last item */
+  max-height: calc(100vh - 72px); /* keep header visible while scrolling */
+}
+.ui-offcanvas .menu-section-title{
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ui-muted);
+  text-transform: uppercase;
+  margin: 14px 0 6px;
+}
+.ui-offcanvas .list-group-item{
+  border: 0;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.ui-offcanvas .list-group-item:hover{
+  background: rgba(111,66,193,.08);
+}
+
